@@ -1,0 +1,32 @@
+
+<h2>Reserva de Viagem</h2>
+<form [formGroup]="reservaForm" (ngSubmit)="submit()">
+  <label>Destino:</label>
+  <select formControlName="destino" class="form-control" [ngClass]="{'invalido': f['destino'].invalid && f['destino'].touched}">
+    <option value="">Selecione</option>
+    <option *ngFor="let d of destinos" [value]="d">{{ d }}</option>
+  </select>
+  <div *ngIf="f['destino'].invalid && f['destino'].touched" class="erro">Destino é obrigatório.</div>
+
+  <label>Data de Ida:</label>
+  <input type="date" formControlName="dataIda" class="form-control" [ngClass]="{'invalido': f['dataIda'].invalid && f['dataIda'].touched}" />
+  <div *ngIf="f['dataIda'].invalid && f['dataIda'].touched" class="erro">Data de ida é obrigatória.</div>
+
+  <label>Data de Volta:</label>
+  <input type="date" formControlName="dataVolta" class="form-control" [ngClass]="{'invalido': f['dataVolta'].invalid && f['dataVolta'].touched}" />
+  <div *ngIf="f['dataVolta'].invalid && f['dataVolta'].touched" class="erro">Data de volta é obrigatória.</div>
+  <div *ngIf="reservaForm.errors?.['dataInvalida']" class="erro">A data de volta deve ser posterior à data de ida.</div>
+
+  <label>Número de Passageiros:</label>
+  <input type="number" formControlName="passageiros" class="form-control" [ngClass]="{'invalido': f['passageiros'].invalid && f['passageiros'].touched}" />
+  <div *ngIf="f['passageiros'].errors?.['min'] || f['passageiros'].errors?.['max']" class="erro">
+    O número de passageiros deve estar entre 1 e 5.
+  </div>
+
+  <label>Email de Contato:</label>
+  <input type="email" formControlName="email" class="form-control" [ngClass]="{'invalido': f['email'].invalid && f['email'].touched}" />
+  <div *ngIf="f['email'].errors?.['required'] && f['email'].touched" class="erro">Email é obrigatório.</div>
+  <div *ngIf="f['email'].errors?.['email'] && f['email'].touched" class="erro">Insira um e-mail válido.</div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="reservaForm.invalid">Enviar</button>
+</form>

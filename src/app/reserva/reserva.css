@@ -1,0 +1,9 @@
+.erro {
+  color: red;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+.invalido {
+  border: 1px solid red;
+}
